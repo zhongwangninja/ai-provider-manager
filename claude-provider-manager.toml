@@ -1,0 +1,7 @@
+[88code]
+ANTHROPIC_AUTH_TOKEN = "88_88"
+ANTHROPIC_BASE_URL = "https://www.88.org/api"
+
+[99code]
+ANTHROPIC_AUTH_TOKEN = "99_99"
+ANTHROPIC_BASE_URL = "https://www.99.org/api"
