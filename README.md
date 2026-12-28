@@ -40,6 +40,31 @@ ANTHROPIC_BASE_URL = "https://www.99.org/api"
 
 - use 指令会将 claude-provider-manager.toml 中的配置写入 settings.json  
 
+### 伍六七API（Claude 分组）
+
+[伍六七API](https://vooqi.xyz) 是第三方付费 API 网关。以下示例仅说明本脚本的配置方式，未进行在线兼容性验证。
+
+先备份已有的 `~/.claude/settings.json`，再将以下配置追加到与 `claude-provider-manager.sh` 同目录的 `claude-provider-manager.toml`：
+
+```toml
+[vooqi]
+ANTHROPIC_AUTH_TOKEN = "REPLACE_WITH_YOUR_VOOQI_CLAUDE_GROUP_KEY"
+ANTHROPIC_BASE_URL = "https://vooqi.xyz"
+```
+
+将占位字符串 `REPLACE_WITH_YOUR_VOOQI_CLAUDE_GROUP_KEY` 替换为自己的 **Claude 分组 key**，不能与 GPT 分组 key 混用。脚本按字面量读取配置值，不支持环境变量展开；不要将真实 key 提交到仓库。
+
+保存后，在脚本目录执行：
+
+```bash
+bash ./claude-provider-manager.sh list
+bash ./claude-provider-manager.sh use vooqi
+bash ./claude-provider-manager.sh current
+```
+
+`use` 会写入 `~/.claude/settings.json`，并在终端明文打印 token。请勿分享包含真实 key 的命令输出、截图或日志。
+
+
 ## codex 配置示例
 
 - codex 官方配置文件 config.toml
